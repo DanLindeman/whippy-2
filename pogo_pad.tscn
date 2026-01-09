@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://cpcxf5rqnjw7q"]
+
+[ext_resource type="Texture2D" uid="uid://d0hxjcfrhv34q" path="res://colored.png" id="1_27ev8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1mje0"]
+radius = 8.0
+
+[node name="PogoPad" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_27ev8")
+hframes = 49
+vframes = 22
+frame = 136
+
+[node name="pogoarea" type="Area2D" parent="." groups=["pogo"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pogoarea"]
+shape = SubResource("CircleShape2D_1mje0")

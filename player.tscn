@@ -1,0 +1,128 @@
+[gd_scene load_steps=10 format=3 uid="uid://jd3s28ekyr5r"]
+
+[ext_resource type="Script" uid="uid://jgt0gy4yfnc6" path="res://character_body_2d.gd" id="1_ij6vw"]
+[ext_resource type="Texture2D" uid="uid://d0hxjcfrhv34q" path="res://colored.png" id="2_onrkg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_44cfe"]
+radius = 8.0
+
+[sub_resource type="Animation" id="Animation_hqtel"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [410]
+}
+
+[sub_resource type="Animation" id="Animation_i3pqv"]
+resource_name = "idle"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [410]
+}
+
+[sub_resource type="Animation" id="Animation_sweqy"]
+resource_name = "jumping"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [410, 413, 414, 410]
+}
+
+[sub_resource type="Animation" id="Animation_onrkg"]
+resource_name = "walking"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [410, 411, 412, 411]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sweqy"]
+_data = {
+&"RESET": SubResource("Animation_hqtel"),
+&"idle": SubResource("Animation_i3pqv"),
+&"jumping": SubResource("Animation_sweqy"),
+&"walking": SubResource("Animation_onrkg")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
+size = Vector2(10, 6)
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_ij6vw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_44cfe")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_onrkg")
+hframes = 49
+vframes = 22
+frame = 410
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D"]
+libraries = {
+&"": SubResource("AnimationLibrary_sweqy")
+}
+autoplay = "idle"
+
+[node name="attack" type="Node2D" parent="Sprite2D"]
+
+[node name="attack" type="Sprite2D" parent="Sprite2D/attack"]
+position = Vector2(17, 0)
+rotation = 0.7853982
+texture = ExtResource("2_onrkg")
+hframes = 49
+vframes = 22
+frame = 277
+
+[node name="attackArea" type="Area2D" parent="Sprite2D/attack"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/attack/attackArea"]
+position = Vector2(12, 0)
+shape = SubResource("RectangleShape2D_onrkg")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+position = Vector2(0, -5)
+target_position = Vector2(18, 0)
+
+[node name="RayCast2D2" type="RayCast2D" parent="."]
+target_position = Vector2(18, 0)
